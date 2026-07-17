@@ -1,6 +1,5 @@
 module Day1 where
 
-import Paths_AOC2016
 import Data.Bifunctor (Bifunctor (..))
 import Data.Foldable (Foldable (..))
 import Data.Function (on)
@@ -9,6 +8,7 @@ import Data.List (scanl')
 import Data.List.Split (splitOn)
 import Data.Maybe (fromJust)
 import MyLib (Direction (..), firstRepeat', toIndex, (+&))
+import Paths_AOC2016
 
 type Index = (Int, Int)
 
@@ -36,16 +36,20 @@ allLoc (x : y : xs) = tail (f $ range (m, n)) <> allLoc (y : xs)
     n = max x y
     f = if x > y then reverse else id
 
-day1 :: IO ()
+day1 :: IO (String, String)
 day1 = do
   input <- map ((,) <$> head <*> read @Int . tail) . splitOn ", " <$> (getDataDir >>= readFile . (++ "/input/input1.txt"))
-  print
-    . uncurry ((+) `on` abs)
-    . snd
-    $ foldl' (flip readIns) (North, (0, 0)) input
-  print
-    . fmap (uncurry ((+) `on` abs) . snd)
-    . firstRepeat'
-    . ((:) <$> head <*> allLoc)
-    . map snd
-    $ scanl' (flip readIns) (North, (0, 0)) input
+  let
+    finalAnsa
+     = show $
+      uncurry ((+) `on` abs)
+        . snd
+        $ foldl' (flip readIns) (North, (0, 0)) input
+  let
+    finalAnsb = show $
+      fmap (uncurry ((+) `on` abs) . snd)
+        . firstRepeat'
+        . ((:) <$> head <*> allLoc)
+        . map snd
+        $ scanl' (flip readIns) (North, (0, 0)) input
+  pure (finalAnsa, finalAnsb)

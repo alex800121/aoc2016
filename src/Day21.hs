@@ -64,9 +64,15 @@ readIns ins s = case words ins of
   where
     l = Seq.length s
 
-day21 :: IO ()
+day21 :: IO (String, String)
 day21 = do
   input <- lines <$> (getDataDir >>= readFile . (++ "/input/input21.txt"))
   let a =  foldl' (flip readIns) (Seq.fromList "abcdefgh") input
-  print a
-  print $ foldr revIns (Seq.fromList "fbgdceah") input
+  let
+   finalAnsa
+    = show $
+     a
+  let
+   finalAnsb = show $
+     foldr revIns (Seq.fromList "fbgdceah") input
+  pure (finalAnsa, finalAnsb)

@@ -6,8 +6,6 @@ import Data.Set (Set)
 import qualified Data.Set as Set
 import MyLib ((+&))
 
-input = 1358
-
 type Index = (Int, Int)
 
 calcOpen :: Int -> Index -> Bool
@@ -32,8 +30,14 @@ start = (1, 1)
 
 end = (31, 39)
 
-day13 :: IO ()
+day13 :: IO (String, String)
 day13 = do
-  -- input <- (getDataDir >>= readFile . (++ "/input/input13.txt"))
-  print $ fst $ bfs 0 (const (== end)) (nextF input) Set.empty (Set.singleton start)
-  print $ length $ snd $ bfs 0 (\x _ -> x == 50) (nextF input) Set.empty (Set.singleton start)
+  input <- read <$> (getDataDir >>= readFile . (++ "/input/input13.txt"))
+  let
+   finalAnsa
+    = show $
+     fst $ bfs 0 (const (== end)) (nextF input) Set.empty (Set.singleton start)
+  let
+   finalAnsb = show $
+     length $ snd $ bfs 0 (\x _ -> x == 50) (nextF input) Set.empty (Set.singleton start)
+  pure (finalAnsa, finalAnsb)

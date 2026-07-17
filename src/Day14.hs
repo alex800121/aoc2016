@@ -1,5 +1,4 @@
 {-# LANGUAGE OverloadedStrings #-}
-{-# LANGUAGE PackageImports #-}
 
 module Day14 where
 
@@ -9,14 +8,11 @@ import Data.ByteString (ByteString)
 import qualified Data.ByteString as B
 import Data.ByteString.Base16
 import Data.ByteString.Internal (w2c)
-import Data.Char (digitToInt, intToDigit)
+import Data.Char (digitToInt, intToDigit, isAlpha)
 import Data.List (find, findIndices, unfoldr)
 import Data.Maybe (fromJust, isJust)
 import Data.String (IsString (..))
-import qualified "cryptohash-md5" Crypto.Hash.MD5 as MD5
-
--- input = "abc"
-input = "qzyelonm"
+import qualified Crypto.Hash.MD5 as MD5
 
 repeatedChar n = map (fromString @ByteString . replicate n . intToDigit) [0 .. 15]
 
@@ -45,8 +41,15 @@ calcInput fn input = filter (`g` i5) i3
     i5 = h r5
     g (x, y) xs = any (any (== fromJust y) . snd) $ takeWhile ((<= x + 1000) . fst) $ dropWhile ((<= x) . fst) xs
 
-day14 :: IO ()
+day14 :: IO (String, String)
 day14 = do
-  print $ fst $ (!! 63) $ calcInput (withPostfix 1) input
+  input <- fromString . filter isAlpha <$> (getDataDir >>= readFile . (++ "/input/input14.txt"))
+  let
+   finalAnsa
+    = show $
+     fst $ (!! 63) $ calcInput (withPostfix 1) input
   -- print $ take 64 $ calcInput (withPostfix 2017) input
-  print $ fst $ (!! 63) $ calcInput (withPostfix 2017) input
+  let
+   finalAnsb = show $
+     fst $ (!! 63) $ calcInput (withPostfix 2017) input
+  pure (finalAnsa, finalAnsb)

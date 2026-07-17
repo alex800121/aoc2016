@@ -21,9 +21,15 @@ step i s = sl `xor` sr
     sl = clearBit (s `shiftL` 1) i
     sr = s `shiftR` 1
 
-day18 :: IO ()
+day18 :: IO (String, String)
 day18 = do
   input <- init <$> (getDataDir >>= readFile . (++ "/input/input18.txt"))
   let l = iterate (step 100) $ fromS input
-  print $ sum $ map ((100 -) . popCount) $ take 40 l
-  print $ sum $ map ((100 -) . popCount) $ take 400000 l
+  let
+   finalAnsa
+    = show $
+     sum $ map ((100 -) . popCount) $ take 40 l
+  let
+   finalAnsb = show $
+     sum $ map ((100 -) . popCount) $ take 400000 l
+  pure (finalAnsa, finalAnsb)

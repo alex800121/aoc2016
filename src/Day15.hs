@@ -1,16 +1,16 @@
 module Day15 where
 
-import Paths_AOC2016
-import MyLib (emcd)
 import Data.List (foldl1')
+import MyLib (emcd)
+import Paths_AOC2016
 
 -- >>> emcd 5 23
 -- (1,-9,2)
 
 data Disc = Disc
-  { _layer :: !Int,
-    _positions :: !Int,
-    _time0 :: !Int
+  { _layer :: !Int
+  , _positions :: !Int
+  , _time0 :: !Int
   }
   deriving (Show, Eq, Ord)
 
@@ -44,9 +44,14 @@ readDisc s
 pressTime :: Disc -> Int
 pressTime (Disc a b c) = (b - c - a) `mod` b
 
-day15 :: IO ()
+day15 :: IO (String, String)
 day15 = do
   input <- map readDisc . lines <$> (getDataDir >>= readFile . (++ "/input/input15.txt"))
-  -- print $ alignDisc (input !! 1) (head input)
-  print $ pressTime $ foldr1 alignDisc input
-  print $ pressTime $ foldr alignDisc (Disc (maximum (map _layer input) + 1) 11 0) input
+  let
+    finalAnsa
+     = show $
+      pressTime $ foldr1 alignDisc input
+  let
+    finalAnsb = show $
+      pressTime $ foldr alignDisc (Disc (maximum (map _layer input) + 1) 11 0) input
+  pure (finalAnsa, finalAnsb)

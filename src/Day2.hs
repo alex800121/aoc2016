@@ -53,8 +53,9 @@ fromChar 'D' = South
 fromChar 'L' = West
 fromChar 'R' = East
 
-day2 :: IO ()
+day2 :: IO (String, String)
 day2 = do
   input <- map (map fromChar) . lines <$> (getDataDir >>= readFile . (++ "/input/input2.txt"))
-  putStrLn $ map (pad !) $ tail $ scanl' (foldl' (flip (readIns pad))) (1, 1) input
-  putStrLn $ map (pad' !) $ tail $ scanl' (foldl' (flip (readIns pad'))) (2, 2) input
+  let finalAnsa = map (pad !) $ tail $ scanl' (foldl' (flip (readIns pad))) (1, 1) input
+  let finalAnsb = map (pad' !) $ tail $ scanl' (foldl' (flip (readIns pad'))) (2, 2) input
+  pure (finalAnsa, finalAnsb)

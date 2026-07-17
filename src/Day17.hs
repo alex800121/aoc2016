@@ -1,26 +1,22 @@
 {-# LANGUAGE OverloadedStrings #-}
-{-# LANGUAGE PackageImports #-}
 
 module Day17 where
 
-import Paths_AOC2016
 import Data.ByteString (ByteString)
-import qualified Data.ByteString as B
+import Data.ByteString qualified as B
 import Data.ByteString.Base16 (encode)
-import qualified Data.ByteString.Char8 as C
-import Data.Char (digitToInt)
-import Data.Foldable (find, minimumBy, maximumBy)
+import Data.ByteString.Char8 qualified as C
+import Data.Char (digitToInt, isAlpha)
+import Data.Foldable (find, maximumBy, minimumBy)
+import Data.Function (on)
 import Data.Ix (Ix (..))
 import Data.Set (Set)
-import qualified Data.Set as Set
+import Data.Set qualified as Set
 import Data.String (IsString (..))
 import Debug.Trace
 import MyLib (Direction (..), toIndex, (+&))
-import "cryptohash-md5" Crypto.Hash.MD5
-import Data.Function (on)
-
-input = "vwbaicqe"
--- input = "kglvqrro"
+import Paths_AOC2016
+import Crypto.Hash.MD5
 
 mapRange = ((0, 0), (3, 3))
 
@@ -53,7 +49,7 @@ step b input (i, path) = filter (inRange b . fst) $ map (\d -> (i +& toIndex d, 
 
 bfs :: Range -> ByteString -> Index -> Set Path -> Set ByteString -> Set ByteString
 bfs b input end start acc
-  -- | traceShow start False = undefined
+  -- \| traceShow start False = undefined
   | Set.null start = acc
   | otherwise = bfs b input end start' acc'
   where
@@ -61,9 +57,15 @@ bfs b input end start acc
     start' = Set.unions $ Set.map (Set.fromList . step b input) y
     acc' = Set.union acc $ Set.map snd x
 
-day17 :: IO ()
+day17 :: IO (String, String)
 day17 = do
-  -- input <- (getDataDir >>= readFile . (++ "/input/input17.txt"))
+  input <- fromString . filter isAlpha <$> (getDataDir >>= readFile . (++ "/input/input17.txt"))
   let a = bfs mapRange input (3, 3) (Set.singleton ((0, 0), "")) Set.empty
-  C.putStrLn $ minimumBy (compare `on` B.length) a
-  print $ maximum $ Set.map B.length a
+  let
+    finalAnsa
+     = show $
+      minimumBy (compare `on` B.length) a
+  let
+    finalAnsb = show $
+      maximum $ Set.map B.length a
+  pure (finalAnsa, finalAnsb)

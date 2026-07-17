@@ -34,10 +34,16 @@ calcLength :: NString -> Int
 calcLength (Sin _) = 1
 calcLength (Mul n s) = n * sum (map calcLength s)
 
-day9 :: IO ()
+day9 :: IO (String, String)
 day9 = do
   input <- init <$> (getDataDir >>= readFile . (++ "/input/input9.txt"))
   let a = parseMaybe (many (nstringParser (Sin <$> anySingle))) input
       b = parseMaybe (many (nstringParser (fix nstringParser))) input
-  print $ fmap (sum . map calcLength) a
-  print $ fmap (sum . map calcLength) b
+  let
+   finalAnsa
+    = show $
+     fmap (sum . map calcLength) a
+  let
+   finalAnsb = show $
+     fmap (sum . map calcLength) b
+  pure (finalAnsa, finalAnsb)

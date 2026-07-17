@@ -1,19 +1,19 @@
 module Day11 where
 
-import Paths_AOC2016
 import Control.Monad (guard)
 import Data.Array.IArray (Array)
-import qualified Data.Array.IArray as A
+import Data.Array.IArray qualified as A
 import Data.Bifunctor (Bifunctor (..))
 import Data.Char (isAlpha)
 import Data.Function (on)
 import Data.List (nub, partition, sort)
 import Data.PQueue.Prio.Min (MinPQueue (..))
-import qualified Data.PQueue.Prio.Min as PQ
+import Data.PQueue.Prio.Min qualified as PQ
 import Data.Set (Set)
-import qualified Data.Set as Set
+import Data.Set qualified as Set
 import Debug.Trace
 import MyLib
+import Paths_AOC2016
 import Text.Megaparsec
 import Text.Megaparsec.Char
 
@@ -37,15 +37,15 @@ type GameState' = (Int, Facility')
 convert :: Facility -> Facility'
 convert x =
   [ (c', g')
-    | (a, c') <- c,
-      (b, g') <- g,
-      a == b
+  | (a, c') <- c
+  , (b, g') <- g
+  , a == b
   ]
   where
     allItems =
       [ (a, b)
-        | (b, t) <- A.assocs x,
-          a <- Set.toList t
+      | (b, t) <- A.assocs x
+      , a <- Set.toList t
       ]
     (c, g) =
       bimap (map (first _getChar)) (map (first _getChar)) $
@@ -55,9 +55,9 @@ validFac' :: Facility' -> Bool
 validFac' cg =
   null
     [ c
-      | (c, g) <- cg,
-        c /= g,
-        c `elem` gs
+    | (c, g) <- cg
+    , c /= g
+    , c `elem` gs
     ]
   where
     (cs, gs) = unzip cg
@@ -93,7 +93,7 @@ aStar' b h visited ((heu, (g, n)) :< qs)
   | calcHeu' b (snd g) == 0 = Just (g, n)
   | otherwise = aStar' b h visited' (PQ.union qs qs')
   where
-    visited' = Set.insert g visited 
+    visited' = Set.insert g visited
     gs = filter (`Set.notMember` visited') $ nub $ nextStep' b g
     qs' = PQ.fromList [(h g' + n + 1, (g', n + 1)) | g' <- gs]
 
@@ -175,17 +175,16 @@ aStar b f visited ((heuN, (g, n)) :< qs)
   | otherwise = aStar b f visited' (PQ.union qs qs')
   where
     nextG = filter (`Set.notMember` visited') $ nextStep b g
-    visited' = Set.insert g visited 
+    visited' = Set.insert g visited
     qs' =
       PQ.fromList
         [ (f g' + n + 1, (g', n + 1))
-          | g' <- nextG
+        | g' <- nextG
         ]
 
-day11 :: IO ()
+day11 :: IO (String, String)
 day11 = do
   Just input <- parseMaybe facilityParser <$> (getDataDir >>= readFile . (++ "/input/input11.txt"))
-  -- Just input <- parseMaybe facilityParser <$> readFile "input/test11.txt"
   let b = A.bounds input
       initState = (1, input)
       converted = convert input
@@ -193,8 +192,12 @@ day11 = do
       b' = A.bounds input'
       initState' = (1, input')
       converted' = convert input'
-  -- print (snd <$> aStar b (calcHeu b) Set.empty (PQ.singleton (calcHeu b initState) (initState, 0)))
-  -- print (snd <$> aStar b' (calcHeu b') Set.empty (PQ.singleton (calcHeu b' initState') (initState', 0)))
-  -- print $ nub $ nextStep' b $ (1, convert input)
-  print $ snd <$> aStar' b (calcHeu' b . snd) Set.empty (PQ.singleton (calcHeu' b converted) ((1, converted), 0))
-  print $ snd <$> aStar' b' (calcHeu' b' . snd) Set.empty (PQ.singleton (calcHeu' b' converted') ((1, converted'), 0))
+  let
+    finalAnsa =
+      show $
+        snd <$> aStar' b (calcHeu' b . snd) Set.empty (PQ.singleton (calcHeu' b converted) ((1, converted), 0))
+  let
+    finalAnsb =
+      show $
+        snd <$> aStar' b' (calcHeu' b' . snd) Set.empty (PQ.singleton (calcHeu' b' converted') ((1, converted'), 0))
+  pure (finalAnsa, finalAnsb)

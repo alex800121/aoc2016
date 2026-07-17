@@ -1,9 +1,9 @@
 module Day20 where
 
-import Paths_AOC2016
 import Data.List (sort)
 import Data.List.Split
-import Data.Word (Word64, Word32)
+import Data.Word (Word32, Word64)
+import Paths_AOC2016
 
 type ExRange a = (a, a)
 
@@ -30,8 +30,17 @@ mergeRange xs = case sort xs of
 readInput :: String -> ExRange Word64
 readInput s | [x, y] <- splitOn "-" s = (read x, read y + 1)
 
-day20 :: IO ()
+day20 :: IO (String, String)
 day20 = do
   input <- map readInput . lines <$> (getDataDir >>= readFile . (++ "/input/input20.txt"))
-  print $ findLowest minBound input
-  print $ ((fromIntegral (maxBound @Word32) + 1) -) $ sum $ map (uncurry subtract) $ mergeRange input
+  let
+    finalAnsa
+     = show $
+      findLowest minBound input
+  let
+    finalAnsb = show $
+      ((fromIntegral (maxBound @Word32) + 1) -) $
+        sum $
+          map (uncurry subtract) $
+            mergeRange input
+  pure (finalAnsa, finalAnsb)

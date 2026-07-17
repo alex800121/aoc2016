@@ -1,10 +1,10 @@
 module Day7 where
 
-import Paths_AOC2016
 import Data.Either
 import Data.List.Split (divvy)
 import Data.Maybe (mapMaybe)
 import MyLib
+import Paths_AOC2016
 import Text.Megaparsec
 import Text.Megaparsec.Char
 
@@ -31,12 +31,16 @@ hasABA (x, y) = any (`elem` as) bs
     g [a, b, _] = [b, a, b]
     bs = concatMap (divvy 3 1) x
 
-day7 :: IO ()
+day7 :: IO (String, String)
 day7 = do
   input <- mapMaybe (parseMaybe ipParser) . lines <$> (getDataDir >>= readFile . (++ "/input/input7.txt"))
-  print
-    . length
-    $ filter ((&&) <$> (not . any hasABBA . fst) <*> (any hasABBA . snd)) input
-  print
-    . length
-    $ filter hasABA input
+  let
+    finalAnsa
+     = show $
+      length $
+        filter ((&&) <$> (not . any hasABBA . fst) <*> (any hasABBA . snd)) input
+  let
+    finalAnsb = show $
+      length $
+        filter hasABA input
+  pure (finalAnsa, finalAnsb)

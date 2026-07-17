@@ -51,12 +51,18 @@ calcDistance :: Map Edge Int -> [P] -> Int
 calcDistance m (x : y : xs) = getDistance m (x, y) + calcDistance m (y : xs)
 calcDistance _ _ = 0
 
-day24 :: IO ()
+day24 :: IO (String, String)
 day24 = do
   input <- drawMap (\case '.' -> Just Space; x | isDigit x -> Just $ Point (digitToInt x); _ -> Nothing) . lines <$> (getDataDir >>= readFile . (++ "/input/input24.txt"))
   let p = mapMaybe (\(x, y) -> case y of Space -> Nothing; Point i -> Just (x, i)) $ Map.toList input
       starts = filter ((== 0) . snd . head) $ permutations p
       m = buildMap input
       starts' = zipWith (++) starts (map (take 1) starts)
-  print $ minimum $ map (calcDistance m) starts
-  print $ minimum $ map (calcDistance m) starts'
+  let
+   finalAnsa
+    = show $
+     minimum $ map (calcDistance m) starts
+  let
+   finalAnsb = show $
+     minimum $ map (calcDistance m) starts'
+  pure (finalAnsa, finalAnsb)

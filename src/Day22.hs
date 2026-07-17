@@ -53,12 +53,18 @@ maxY = 26
 
 target = (maxX, 0)
 
-day22 :: IO ()
+day22 :: IO (String, String)
 day22 = do
   input <- Map.unions . mapMaybe (parseMaybe fsParser) . lines <$> (getDataDir >>= readFile . (++ "/input/input22.txt"))
-  print $ length $ Map.filter (== Full) input
+  let
+   finalAnsa
+    = show $
+     length $ Map.filter (== Full) input
   let Just avail = fmap fst $ find ((== Available) . snd) $ Map.toList input
       b = fst avail + snd avail + fst target + 5 * (fst target - 1)
   -- mapM_ putStrLn $ drawGraph (maybe ' ' toChar) input
   -- print avail
-  print b
+  let
+   finalAnsb = show $
+     b
+  pure (finalAnsa, finalAnsb)

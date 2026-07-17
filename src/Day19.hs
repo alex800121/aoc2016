@@ -1,12 +1,9 @@
 module Day19 where
 
-import Paths_AOC2016
 import Data.Sequence (Seq (..), (|>))
-import qualified Data.Sequence as Seq
+import Data.Sequence qualified as Seq
+import Paths_AOC2016
 
-input = 3004953 :: Int
-
-initSeq = Seq.fromList [1 .. input]
 
 type Circle = (Int, Seq Int)
 
@@ -21,9 +18,15 @@ day19b (x :<| xs) = day19b (xs' |> x)
     l = Seq.length xs
     xs' = Seq.deleteAt (((l + 1) `div` 2) - 1) xs
 
-day19 :: IO ()
+day19 :: IO (String, String)
 day19 = do
-  -- input <- (getDataDir >>= readFile . (++ "/input/input19.txt"))
-  -- print $ day19b (Seq.fromList [1 .. 5])
-  print $ day19a initSeq
-  print $ day19b initSeq
+  input <- read <$> (getDataDir >>= readFile . (++ "/input/input19.txt"))
+  let initSeq = Seq.fromList [1 .. input]
+  let
+    finalAnsa
+     = show $
+      day19a initSeq
+  let
+    finalAnsb = show $
+      day19b initSeq
+  pure (finalAnsa, finalAnsb)

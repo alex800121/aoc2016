@@ -1,11 +1,11 @@
 module Day12 where
 
-import Paths_AOC2016
 import Data.Array.Unboxed
 import Data.Bifunctor (Bifunctor (..))
 import Data.Char (isAlpha, ord)
 import Data.Vector (Vector)
-import qualified Data.Vector as V
+import Data.Vector qualified as V
+import Paths_AOC2016
 
 type Reg = Array Int Int
 
@@ -45,8 +45,14 @@ ins (Dec c) g = bimap (+ 1) (// [(ord c, readReg (snd g) c - 1)]) g
 go :: Vector Ins -> GameState -> GameState
 go v g = maybe g (go v . (`ins` g)) (v V.!? fst g)
 
-day12 :: IO ()
+day12 :: IO (String, String)
 day12 = do
   input <- V.fromList . map readIns . lines <$> (getDataDir >>= readFile . (++ "/input/input12.txt"))
-  print $ go input (0, initReg)
-  print $ go input (0, initReg // [(ord 'c', 1)])
+  let
+    finalAnsa
+     = show $
+      go input (0, initReg)
+  let
+    finalAnsb = show $
+      go input (0, initReg // [(ord 'c', 1)])
+  pure (finalAnsa, finalAnsb)

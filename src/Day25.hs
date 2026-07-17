@@ -9,7 +9,9 @@ check ('1' : '0' : xs) = check xs
 check [] = True
 check _ = False
 
-day25 :: IO ()
+day25 :: IO (String, String)
 day25 = do
   -- input <- (getDataDir >>= readFile . (++ "/input/input25.txt"))
-  print $ find (check . (`showBin` "") . (+ (182 * 14))) [0..]
+  let finalAnsa = show $ find (check . (`showBin` "") . (+ (182 * 14))) [0..]
+  let finalAnsb = "Merry Christmas!!!"
+  pure (finalAnsa, finalAnsb)
