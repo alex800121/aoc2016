@@ -48,10 +48,13 @@ day15 :: IO (String, String)
 day15 = do
   input <- map readDisc . lines <$> (getDataDir >>= readFile . (++ "/input/input15.txt"))
   let
-    finalAnsa
-     = show $
-      pressTime $ foldr1 alignDisc input
+    finalAnsa =
+      show
+        . pressTime
+        $ foldr1 alignDisc input
   let
-    finalAnsb = show $
-      pressTime $ foldr alignDisc (Disc (maximum (map _layer input) + 1) 11 0) input
+    finalAnsb =
+      show
+        . pressTime
+        $ foldr alignDisc (Disc (maximum (map _layer input) + 1) 11 0) input
   pure (finalAnsa, finalAnsb)
